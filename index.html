@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b72">
+  <title>2026国家统一法律职业资格考试·全真模拟系统</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>.exam-running .site-header{display:none}.exam-running .exam-view{min-height:100vh}</style>
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="brand"><span class="emblem">法</span><div><strong>国家统一法律职业资格考试</strong><small>2026 全真计算机化模拟系统</small></div></div>
+      <div class="official-note">依据司法部2026年考试公告与大纲范围制作</div>
+    </header>
+
+    <main id="homeView" class="view home-view">
+      <section class="hero">
+        <div><span class="kicker">2026 OBJECTIVE EXAM</span><h1>把每一次模拟，<br>当作正式考试。</h1><p>完整还原客观题机考节奏：两卷、100题、180分钟、150分。答题过程不显示解析，交卷后统一复盘。</p><div class="hero-actions"><button class="primary" data-start="paper1">开始试卷一</button><button class="secondary" data-start="paper2">开始试卷二</button></div></div>
+        <div class="exam-card"><span>距离客观题考试</span><strong id="countdownDays">--</strong><small>天</small><div class="date-line">2026年9月12日—13日</div></div>
+      </section>
+
+      <section class="stats" id="homeStats">
+        <div><span>题库总量</span><strong id="bankCount">0</strong><small>道原创仿真题</small></div>
+        <div><span>累计完成</span><strong id="doneCount">0</strong><small>道题</small></div>
+        <div><span>平均得分率</span><strong id="avgScore">--</strong><small>本机记录</small></div>
+        <div><span>全真模拟</span><strong id="examCount">0</strong><small>次</small></div>
+      </section>
+
+      <section class="paper-section">
+        <div class="section-title"><div><span class="kicker">FULL MOCK</span><h2>选择考试模式</h2></div><p>全真卷严格按正式考试题型和时间组卷</p></div>
+        <div class="paper-grid">
+          <article class="paper paper-one"><div class="paper-no">01</div><span class="paper-tag">客观题 · 试卷一</span><h3>公法、刑事法与理论法</h3><p>习近平法治思想、法理学、宪法、中国法律史、国际法、司法制度和法律职业道德、刑法、刑事诉讼法、行政法与行政诉讼法</p><div class="paper-meta"><span>100题</span><span>180分钟</span><span>150分</span></div><button class="primary wide" data-start="paper1">进入候考</button></article>
+          <article class="paper paper-two"><div class="paper-no">02</div><span class="paper-tag">客观题 · 试卷二</span><h3>民商经济法与程序法</h3><p>民法、知识产权法、商法、经济法、环境资源法、劳动与社会保障法、国际私法、国际经济法、民事诉讼法（含仲裁制度）</p><div class="paper-meta"><span>100题</span><span>180分钟</span><span>150分</span></div><button class="primary wide" data-start="paper2">进入候考</button></article>
+          <article class="paper practice"><div class="paper-no">练</div><span class="paper-tag">专项训练</span><h3>按科目与题量练习</h3><div class="practice-form"><label>试卷范围<select id="practicePaper"><option value="paper1">试卷一科目</option><option value="paper2">试卷二科目</option><option value="all">全部科目</option></select></label><label>具体科目<select id="practiceSubject"><option value="all">全部科目</option></select></label><label>题量<select id="practiceCount"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label></div><button class="dark wide" id="startPractice">开始专项训练</button></article>
+        </div>
+      </section>
+
+      <section class="update-section"><div><span class="update-badge">2026 新增</span><h2>大纲变化已纳入专项题库</h2><p>包括生态环境法典、法治宣传教育法、国家发展规划法、民族团结进步促进法、反外国不当域外管辖条例，以及宪法、商法、环境资源法、国际法、民事诉讼法的修订考点。</p></div><button class="secondary" id="startNew2026">练习新增考点</button></section>
+    </main>
+
+    <main id="lobbyView" class="view hidden lobby-view">
+      <div class="lobby-card"><div class="lobby-head"><span class="emblem big">法</span><div><h2 id="lobbyTitle">客观题试卷一</h2><p>2026国家统一法律职业资格考试全真模拟</p></div></div><div class="candidate"><div><span>考生姓名</span><strong>模拟考生</strong></div><div><span>准考证号</span><strong id="ticketNo"></strong></div><div><span>考试科目</span><strong id="lobbyPaper"></strong></div></div><div class="rules"><h3>考生须知</h3><ol><li>本卷共100题，考试时间180分钟，满分150分。</li><li>第1—50题为单项选择题，每题1分；第51—100题为多项选择题与不定项选择题，每题2分。</li><li>多选、少选、错选均不得分。答题过程中不显示正确答案。</li><li>可使用“标记”功能；交卷前请通过答题卡检查未答题目。</li><li>倒计时结束后系统将自动交卷。</li></ol></div><label class="agree"><input type="checkbox" id="agreeRules">我已阅读并同意遵守考试规则</label><div class="lobby-actions"><button class="secondary" id="backHome">返回</button><button class="primary" id="enterExam" disabled>开始考试</button></div></div>
+    </main>
+
+    <main id="examView" class="view hidden exam-view">
+      <header class="exam-header"><div><strong id="examPaperTitle">客观题试卷一</strong><span id="examCandidate">模拟考生</span></div><div class="exam-clock"><span>剩余时间</span><strong id="timer">03:00:00</strong></div><div class="exam-tools"><button id="pauseExam">Ⅱ 暂停</button><button id="submitExam" class="danger">交卷</button></div></header>
+      <div class="exam-layout">
+        <section class="question-pane"><div class="question-top"><div><span id="questionType" class="type-tag">单项选择题</span><span id="questionScore">本题1分</span></div><span id="questionProgress">1 / 100</span></div><div class="question-body"><h2><span id="questionNo">1.</span><span id="questionText"></span></h2><p id="choiceTip" class="choice-tip">本题只有一个正确选项。</p><div id="options" class="option-list"></div></div><footer class="question-actions"><button id="prevQuestion" class="secondary">上一题</button><button id="markQuestion" class="mark">☆ 标记本题</button><button id="nextQuestion" class="primary">下一题</button></footer></section>
+        <aside class="answer-pane"><div class="answer-head"><h3>答题卡</h3><button id="toggleCard">收起</button></div><div class="answer-legend"><span><i class="answered"></i>已答</span><span><i class="marked"></i>标记</span><span><i></i>未答</span></div><div class="card-section"><h4>单项选择题 <span>1—50</span></h4><div id="singleCard" class="answer-grid"></div></div><div class="card-section"><h4>多选/不定项 <span>51—100</span></h4><div id="multiCard" class="answer-grid"></div></div><div class="card-summary"><span>已答 <b id="answeredCount">0</b></span><span>未答 <b id="unansweredCount">100</b></span><span>标记 <b id="markedCount">0</b></span></div></aside>
+      </div>
+      <div id="pauseOverlay" class="pause-overlay hidden"><div><span>Ⅱ</span><h2>考试已暂停</h2><p>暂停期间不计入考试用时，题目内容已隐藏。</p><button id="resumeExam" class="primary">继续考试</button></div></div>
+    </main>
+
+    <main id="resultView" class="view hidden result-view"><section class="result-hero"><span class="kicker">EXAM REPORT</span><h1>考试成绩报告</h1><div class="score-ring"><strong id="finalScore">0</strong><span>/ 150分</span></div><h2 id="resultVerdict"></h2><p id="resultMeta"></p><div class="result-stats"><div><span>答对</span><strong id="rightCount">0</strong></div><div><span>答错</span><strong id="wrongCount">0</strong></div><div><span>未答</span><strong id="blankCount">0</strong></div><div><span>用时</span><strong id="usedTime">0:00</strong></div></div><div class="result-actions"><button id="returnHome" class="secondary">返回首页</button><button id="retryWrong" class="primary">重练错题</button></div></section><section class="analysis-section"><div class="section-title"><div><span class="kicker">SUBJECT ANALYSIS</span><h2>科目得分分析</h2></div></div><div id="subjectAnalysis" class="subject-analysis"></div></section><section class="review-section"><div class="section-title"><div><span class="kicker">QUESTION REVIEW</span><h2>逐题答案解析</h2></div><div class="review-filter"><button class="active" data-filter="all">全部</button><button data-filter="wrong">只看错题</button><button data-filter="marked">只看标记</button></div></div><div id="reviewList" class="review-list"></div></section></main>
+  </div>
+
+  <div id="confirmModal" class="modal hidden"><div class="modal-card"><h2>确认交卷</h2><p id="submitMessage"></p><div class="modal-actions"><button id="cancelSubmit" class="secondary">继续检查</button><button id="confirmSubmit" class="danger">确认交卷</button></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="bank.js"></script><script src="app.js"></script><script src="enhance.js"></script>
+</body>
+</html>
